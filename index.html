@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#050507">
+    <title>BarberCash - Premium Gold v15.8</title>
+    <style>
+        :root {
+            --bg: #050507;
+            --card: #0d0d12;
+            --accent: #D4AF37;
+            --accent-glow: rgba(212, 175, 55, 0.3);
+            --gold-gradient: linear-gradient(135deg, #B8860B 0%, #F9E274 50%, #D4AF37 100%);
+            --success: #39FF14;
+            --danger: #FF003C;
+            --info: #00E5FF;
+            --text: #FFFFFF;
+            --subtext: #94a3b8;
+            --border: #1e1e26;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 15px;
+            background: var(--card);
+            border-bottom: 2px solid var(--accent);
+            text-align: center;
+            box-shadow: 0 4px 25px var(--accent-glow);
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: 6px;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            background: #000;
+            padding: 10px;
+            gap: 3px;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 12px 2px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--subtext);
+            font-size: 0.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+            white-space: nowrap;
+        }
+
+        .nav-btn.active {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            padding-bottom: 100px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            margin-bottom: 15px;
+        }
+
+        .gold-border {
+            border: 1px solid var(--accent) !important;
+            box-shadow: 0 0 20px var(--accent-glow) !important;
+        }
+
+        .neon-input,
+        .neon-select {
+            width: 100%;
+            padding: 15px;
+            margin: 8px 0;
+            background: #000;
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 12px;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid var(--accent);
+            font-weight: 900;
+            background: transparent;
+            color: var(--accent);
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 8px;
+            font-size: 0.7rem;
+            transition: 0.3s;
+        }
+
+        .btn-gold-premium {
+            background: var(--gold-gradient) !important;
+            color: #000 !important;
+            border: none !important;
+            animation: goldPulse 2.5s infinite;
+        }
+
+        @keyframes goldPulse {
+            0% {
+                box-shadow: 0 0 10px var(--accent-glow);
+            }
+
+            50% {
+                box-shadow: 0 0 25px var(--accent);
+            }
+
+            100% {
+                box-shadow: 0 0 10px var(--accent-glow);
+            }
+        }
+
+        .perf-bar-bg {
+            background: #1a1a20;
+            height: 8px;
+            border-radius: 10px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .perf-bar-fill {
+            background: var(--gold-gradient);
+            height: 100%;
+            width: 0%;
+            transition: 1s ease-out;
+        }
+
+        .client-item {
+            background: #111116;
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .status-badge {
+            font-size: 0.6rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 900;
+        }
+
+        .badge-devendo {
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .badge-pago {
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        th {
+            text-align: left;
+            color: var(--accent);
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.65rem;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #16161d;
+            color: #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>BarberCash</h2>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showTab('resumo', this)">Finanças</button>
+        <button class="nav-btn" onclick="showTab('clientes', this)">Cortes</button>
+        <button class="nav-btn" onclick="showTab('devedores', this)">Devedores</button>
+        <button class="nav-btn" onclick="showTab('mensal', this)">Relatórios</button>
+        <button class="nav-btn" onclick="showTab('config', this)">Ajustes</button>
+    </nav>
+
+    <main>
+        <section id="resumo" class="section active">
+            <div class="card gold-border">
+                <div style="text-align:center; margin-bottom:15px">
+                    <small style="color: var(--accent); letter-spacing: 2px;">LUCRO DO DIA</small><br>
+                    <span id="totalGeral" style="color:#fff; font-weight:900; font-size:2rem;">R$ 0,00</span>
+                </div>
+                <div
+                    style="background: rgba(0,0,0,0.5); border-radius: 12px; padding: 12px; border: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; padding: 5px 0;">
+                        <span>Pix:</span> <span id="valPix" style="color:var(--info)">R$ 0,00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; padding: 5px 0;">
+                        <span>Dinheiro:</span> <span id="valDinheiro" style="color:var(--success)">R$ 0,00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; padding: 5px 0;">
+                        <span>Débito:</span> <span id="valDebito" style="color: #BD93F9">R$ 0,00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; padding: 5px 0;">
+                        <span>Crédito:</span> <span id="valCredito" style="color: #FF79C6">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-action btn-gold-premium" onclick="fecharCaixa()">FECHAR CAIXA</button>
+        </section>
+
+        <section id="clientes" class="section">
+            <div class="card" style="border-color: var(--accent);">
+                <input type="text" id="nomeCliente" class="neon-input" placeholder="Nome do Cliente">
+                <select id="planoCliente" class="neon-select"></select>
+                <button class="btn-action btn-gold-premium" onclick="cadastrarCliente()">LANÇAR AGORA</button>
+            </div>
+            <div id="listaGeral"></div>
+        </section>
+
+        <section id="devedores" class="section">
+            <div class="card gold-border">
+                <h3 style="color:var(--danger); font-size:0.8rem; margin-top:0;">PENDÊNCIAS DE PAGAMENTO</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CLIENTE</th>
+                                <th>VALOR</th>
+                                <th>AÇÃO</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaDevedoresBody"></tbody>
+                    </table>
+                </div>
+                <div id="msgSemDevedores"
+                    style="display:none; text-align:center; padding:20px; color:var(--subtext); font-size:0.8rem;">Tudo
+                    em dia por aqui! ✌️</div>
+            </div>
+        </section>
+
+        <section id="mensal" class="section">
+            <div class="card gold-border">
+                <h3 style="color:var(--accent); font-size:0.75rem; text-align: center;">TOP PERFORMANCE</h3>
+                <div id="rankingServicos"></div>
+            </div>
+            <div id="listaMeses"></div>
+        </section>
+
+        <section id="config" class="section">
+            <div class="card">
+                <h3 style="color:var(--accent); font-size:0.8rem;">PLANOS</h3>
+                <input type="text" id="plNome" class="neon-input" placeholder="Nome">
+                <input type="number" id="plPreco" class="neon-input" placeholder="Preço (R$)">
+                <input type="number" id="plCortes" class="neon-input" placeholder="Qtd Cortes">
+                <button class="btn-action" onclick="salvarNovoPlano()">ADICIONAR</button>
+                <div id="listaPlanosGestao" style="margin-top:15px"></div>
+            </div>
+            <div class="card" style="border-color: #333; text-align: center;">
+                <h3 style="color:var(--subtext); font-size:0.7rem;">SISTEMA</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <button class="btn-action" style="font-size: 0.6rem;" onclick="exportarBackup()">EXPORTAR</button>
+                    <button class="btn-action" style="font-size: 0.6rem;"
+                        onclick="document.getElementById('fileInput').click()">IMPORTAR</button>
+                    <input type="file" id="fileInput" style="display:none" onchange="importarBackup(event)">
+                </div>
+                <button class="btn-action" style="color:var(--danger); border-color:var(--danger);"
+                    onclick="resetTotal()">RESET GERAL</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="modalPagamento"
+        style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:2000; align-items:center; justify-content:center; backdrop-filter: blur(8px);">
+        <div class="card gold-border" style="width:85%; max-width:320px; text-align:center;">
+            <h3 style="color:var(--accent);">RECEBIMENTO</h3>
+            <p id="msgPag" style="color:#fff; font-weight:bold"></p>
+            <input type="number" id="vEntrada" class="neon-input" style="text-align:center; font-size:1.5rem;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px">
+                <button class="btn-action" onclick="confirmaPg('Pix')">PIX</button>
+                <button class="btn-action" onclick="confirmaPg('Dinheiro')">DINHEIRO</button>
+                <button class="btn-action" style="border-color:#BD93F9; color:#BD93F9"
+                    onclick="confirmaPg('Débito')">DÉBITO</button>
+                <button class="btn-action" style="border-color:#FF79C6; color:#FF79C6"
+                    onclick="confirmaPg('Crédito')">CRÉDITO</button>
+            </div>
+            <button onclick="document.getElementById('modalPagamento').style.display='none'"
+                style="background:none; border:none; color:var(--subtext); margin-top:15px; font-size:0.7rem;">CANCELAR</button>
+        </div>
+    </div>
+
+    <script>
+        const KEY = 'barber_gold_v15_8_final';
+        let state = {
+            planos: { 'base_1': { nome: "Corte Simples", preco: 30, cortes: 1 } },
+            db: [], mensal: {}, caixa: { Pix: 0, Dinheiro: 0, Débito: 0, Crédito: 0, Total: 0 }, stats: {}
+        };
+
+        let tempId = null;
+
+        function loadState() {
+            const saved = localStorage.getItem(KEY);
+            if (saved) try { state = JSON.parse(saved); } catch (e) { console.log("Erro carregar"); }
+            render();
+            updateSelectPlanos();
+        }
+
+        function save() {
+            localStorage.setItem(KEY, JSON.stringify(state));
+            render();
+        }
+
+        function showTab(id, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function updateSelectPlanos() {
+            const sel = document.getElementById('planoCliente');
+            sel.innerHTML = Object.keys(state.planos).map(id => `<option value="${id}">${state.planos[id].nome} - R$ ${state.planos[id].preco}</option>`).join('') || '<option value="">Sem planos</option>';
+        }
+
+        function cadastrarCliente() {
+            const nome = document.getElementById('nomeCliente').value;
+            const planoId = document.getElementById('planoCliente').value;
+            if (!nome || !planoId) return alert("Preencha os dados!");
+            const plano = state.planos[planoId];
+            state.db.push({
+                id: Date.now(), nome: nome, servico: plano.nome, valor: plano.preco,
+                saldo: plano.cortes, restante: plano.preco, pago: false
+            });
+            state.stats[plano.nome] = (state.stats[plano.nome] || 0) + 1;
+            document.getElementById('nomeCliente').value = "";
+            save();
+        }
+
+        function render() {
+            document.getElementById('totalGeral').innerText = `R$ ${state.caixa.Total.toFixed(2)}`;
+            document.getElementById('valPix').innerText = `R$ ${state.caixa.Pix.toFixed(2)}`;
+            document.getElementById('valDinheiro').innerText = `R$ ${state.caixa.Dinheiro.toFixed(2)}`;
+            document.getElementById('valDebito').innerText = `R$ ${state.caixa.Débito.toFixed(2)}`;
+            document.getElementById('valCredito').innerText = `R$ ${state.caixa.Crédito.toFixed(2)}`;
+
+            // Lista Geral
+            document.getElementById('listaGeral').innerHTML = state.db.map(c => `
+                <div class="client-item" style="border-left: 4px solid ${c.restante > 0 ? 'var(--danger)' : 'var(--accent)'}">
+                    <div style="display:flex; justify-content:space-between; align-items:center">
+                        <strong onclick="editarNome(${c.id})">${c.nome.toUpperCase()} ✎</strong>
+                        <span class="status-badge ${c.restante > 0 ? 'badge-devendo' : 'badge-pago'}">${c.restante > 0 ? 'R$ ' + c.restante.toFixed(2) : 'PAGO'}</span>
+                    </div>
+                    <div style="display:flex; gap:10px; margin-top:10px">
+                        <button class="btn-action" style="flex:1; border-color:#222; color:#aaa" onclick="atCorte(${c.id})">Cortes: ${c.saldo}</button>
+                        ${c.restante > 0 ? `<button class="btn-action btn-gold-premium" style="flex:1" onclick="abrirModal(${c.id})">RECEBER</button>` : ''}
+                    </div>
+                    <button style="position:absolute; top:5px; right:5px; background:none; border:none; color:#222" onclick="removerRegistro(${c.id})">✕</button>
+                </div>`).join('');
+
+            // Tabela de Devedores
+            const devedores = state.db.filter(c => c.restante > 0);
+            document.getElementById('tabelaDevedoresBody').innerHTML = devedores.map(c => `
+                <tr>
+                    <td>${c.nome}</td>
+                    <td style="color:var(--danger); font-weight:bold">R$ ${c.restante.toFixed(2)}</td>
+                    <td><button onclick="abrirModal(${c.id})" style="background:var(--accent); border:none; border-radius:4px; color:#000; font-weight:900; font-size:0.6rem; padding:5px 8px; cursor:pointer">PAGAR</button></td>
+                </tr>`).join('');
+            document.getElementById('msgSemDevedores').style.display = devedores.length === 0 ? 'block' : 'none';
+
+            // Performance e Planos
+            const sorted = Object.entries(state.stats).sort((a, b) => b[1] - a[1]);
+            const maxVal = sorted[0]?.[1] || 1;
+            document.getElementById('rankingServicos').innerHTML = sorted.map(([n, q]) => `
+                <div style="margin-bottom:8px">
+                    <div style="display:flex; justify-content:space-between; font-size:0.6rem"><span>${n}</span><span>${q} vds</span></div>
+                    <div class="perf-bar-bg"><div class="perf-bar-fill" style="width:${(q / maxVal) * 100}%"></div></div>
+                </div>`).join('');
+
+            document.getElementById('listaMeses').innerHTML = Object.keys(state.mensal).map(m => `
+                <div class="card" style="display:flex; justify-content:space-between"><span>${m}</span><span style="color:var(--accent); font-weight:bold">R$ ${state.mensal[m].toFixed(2)}</span></div>`).join('');
+
+            document.getElementById('listaPlanosGestao').innerHTML = Object.keys(state.planos).map(id => `
+                <div style="display:flex; justify-content:space-between; font-size:0.7rem; padding:10px 0; border-bottom:1px solid #222"><span>${state.planos[id].nome} (R$ ${state.planos[id].preco})</span><button style="color:var(--danger); background:none; border:none;" onclick="excluirPlano('${id}')">X</button></div>`).join('');
+        }
+
+        function abrirModal(id) { tempId = id; const c = state.db.find(i => i.id === id); document.getElementById('msgPag').innerText = `Falta: R$ ${c.restante.toFixed(2)}`; document.getElementById('vEntrada').value = c.restante; document.getElementById('modalPagamento').style.display = 'flex'; }
+
+        function confirmaPg(metodo) {
+            const idx = state.db.findIndex(c => c.id === tempId);
+            const valor = parseFloat(document.getElementById('vEntrada').value) || 0;
+            if (valor > 0) {
+                state.caixa[metodo] += valor; state.caixa.Total += valor;
+                state.db[idx].restante -= valor;
+                if (state.db[idx].restante <= 0) { state.db[idx].restante = 0; state.db[idx].pago = true; }
+            }
+            document.getElementById('modalPagamento').style.display = 'none'; save();
+        }
+
+        function atCorte(id) { const idx = state.db.findIndex(c => c.id === id); if (state.db[idx].saldo > 0) { state.db[idx].saldo--; save(); } else alert("Fim!"); }
+        function editarNome(id) { const c = state.db.find(i => i.id === id); const novo = prompt("Novo nome:", c.nome); if (novo) { c.nome = novo; save(); } }
+        function excluirPlano(id) { if (confirm("Excluir?")) { delete state.planos[id]; save(); updateSelectPlanos(); } }
+        function salvarNovoPlano() {
+            const n = document.getElementById('plNome').value, p = parseFloat(document.getElementById('plPreco').value), c = parseInt(document.getElementById('plCortes').value);
+            if (!n || isNaN(p)) return alert("Erro!");
+            state.planos['pl_' + Date.now()] = { nome: n, preco: p, cortes: c || 1 };
+            document.getElementById('plNome').value = ""; document.getElementById('plPreco').value = ""; document.getElementById('plCortes').value = "";
+            save(); updateSelectPlanos();
+        }
+        function fecharCaixa() {
+            if (state.caixa.Total === 0) return alert("Vazio!");
+            const mes = (new Date().getMonth() + 1) + "/" + new Date().getFullYear();
+            state.mensal[mes] = (state.mensal[mes] || 0) + state.caixa.Total;
+            state.db = state.db.filter(c => c.restante > 0 || c.saldo > 0);
+            state.caixa = { Pix: 0, Dinheiro: 0, Débito: 0, Crédito: 0, Total: 0 };
+            save(); alert("Fechado!");
+        }
+        function exportarBackup() {
+            const blob = new Blob([JSON.stringify(state)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `BarberCash_Backup.json`; a.click();
+        }
+        function importarBackup(e) {
+            const f = e.target.files[0]; const r = new FileReader();
+            r.onload = (ev) => { try { state = JSON.parse(ev.target.result); save(); updateSelectPlanos(); location.reload(); } catch (e) { alert("Erro!"); } };
+            r.readAsText(f);
+        }
+        function removerRegistro(id) { if (confirm("Remover?")) { state.db = state.db.filter(i => i.id !== id); save(); } }
+        function resetTotal() { if (confirm("Apagar TUDO?")) { localStorage.clear(); location.reload(); } }
+        window.onload = loadState;
+    </script>
+</body>
+
+</html>
